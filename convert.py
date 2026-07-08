@@ -135,7 +135,10 @@ def convert_image(path):
     import pytesseract
     from PIL import Image
     img = Image.open(str(path))
-    return pytesseract.image_to_string(img)
+    text = pytesseract.image_to_string(img).strip()
+    if not text:
+        raise ValueError("No text detected in image")
+    return text
 
 
 CONVERTERS = {
