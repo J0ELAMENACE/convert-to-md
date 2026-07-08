@@ -187,10 +187,23 @@ def convert_file(file_path):
         print(f"Error converting {path.name}: {e}", file=sys.stderr)
 
 
+HELP = """Usage: convert-to-md <file1> [file2 ...]
+
+Convert documents to Markdown. Output is written to the converted/ folder
+next to this script, named <stem>_<ext>.md.
+
+Supported formats:
+  .pdf .docx .pptx .xlsx .csv .html .htm
+  .txt .rst .org .ipynb .png .jpg .jpeg
+
+Options:
+  -h, --help    Show this message and exit"""
+
+
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: convert-to-md file1 file2 ...")
-        sys.exit(1)
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+        print(HELP)
+        sys.exit(0)
     ensure_output_dir()
     for arg in sys.argv[1:]:
         convert_file(arg)
